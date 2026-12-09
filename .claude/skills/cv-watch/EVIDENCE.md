@@ -260,3 +260,52 @@ Rated 9.5/10, green to send.
 **Cost:** five of seven templates went over one page by 3–14px. Recovered by shortening the Microsoft 365 bullet (dropping the Exchange/SharePoint/Teams list, which the skills row already carries). All seven render to one page: platform 13px spare, contract 3px, Dubai/Singapore/KL 13px, New York 38px, integration 8px.
 
 **Divergence note:** the site's about and engineering pages do not mention Conditional Access either. That is consistent — the site is about the public systems, the CV is about the whole career — but it is a fact the CV now claims that nothing public can verify. A hiring manager has to take it on the reference.
+
+## 2026-12-09 — Python and the OpenAI API on every cut; three overclaims and one vanity figure removed
+
+**Added.** Skills row: `Python · OpenAI API`. New bullet under YSB Designs:
+"Python outreach pipeline with model-written copy — extracts public business
+listings, deduplicates against a tracker, drafts each email through the OpenAI
+API from the listing's own facts, sends it and logs every outcome."
+
+**Source.** The user, 9 Dec: the public repository `Marketing-Automation-System`
+is "a python script that scrapes leads and sends outreach emails" and "uses
+openai to write the emails". The repository could not be read from this
+session (GitHub access is scoped to the portfolio repo), so the claim rests on
+the user's description plus corroboration: the 31 Oct Domi emails in Gmail are
+each tailored to the recipient's own published facts, consistent with
+model-written copy. **Before this CV is sent, the user must confirm the
+repository contains no credentials in its history and no committed lead
+lists** — both would be worse than the bullet is good.
+
+**Why now.** The internal mydentist AI Engineer role (deadline 22 Dec) lists
+"practical experience building with LLMs (prompting, RAG, calling model
+APIs), professionally, through study or personal projects" as an essential.
+This pipeline meets it, and it was absent from the CV because nobody asked.
+
+**Removed, and why.**
+- "one in a founding pilot with a Bolton practice" (YSB subline). HVO never
+  signed, never used the tenant (0 appointments), silent since 25 Oct;
+  database paused in December. The line had already been softened once from
+  "paying customer"; it is now an overclaim at any strength.
+- "11 workflows — gated pipelines on one product" (facts tile) → "7 products
+  — built, deployed and run, solo". A YAML count is not an outcome; seven is
+  the number of lead cases in `projects.js`.
+- BTEC Level 3 (education). Superseded by the degree; space was needed.
+- "Looking for Azure DevOps, platform or cloud engineering roles." (platform
+  lede). The headline and evidence should pitch, not a stated wish.
+- Contract cut only: the mobile-apps bullet, for space; a migration contract
+  does not turn on it.
+- Cisco bullet trimmed to one line on every cut ("shipping configured hardware").
+
+**Fit.** All seven cuts render to one page: platform 15px spare, contract 25,
+Dubai/Singapore/KL 9, New York 34, integration 30. Verified by exit code, not
+by piped output — the pipe-masking mistake from October was nearly repeated
+here (a `node … | tail` chain let a two-page contract PDF through once before
+the gate was rerun properly).
+
+**Divergence.** The GitHub profile README still says "Senior IT Infrastructure
+Engineer", "levelling up on AWS, Terraform and Kubernetes" and "Python data
+pipeline". The CV says IT Infrastructure Engineer, Azure, and now names the
+pipeline. The README is in a repository this session cannot edit; the user
+has the replacement text.
