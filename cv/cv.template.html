@@ -204,7 +204,7 @@
     <ul>
       <li><strong>Multi-tenant Postgres with tenancy and access enforced in the database, not application code</strong> — row-level security, role-checked functions and revoked default privileges.</li>
       <li><strong>CI/CD pipelines on GitHub Actions with release gates that refuse to build unless a smoke run passed on that exact commit</strong>, and that verify live service state rather than trusting checked-in config.</li>
-      <li><strong>Shipped mobile apps for iOS and Android</strong> — a React Native app on Google Play and a signed iOS build on TestFlight, backed by edge compute, managed Postgres and Stripe billing.</li>
+      <li><strong>Shipped mobile apps for iOS and Android</strong> — a React Native app on Google Play and the App Store, backed by edge compute, managed Postgres and Stripe billing.</li>
       <li><strong>Least-privilege CI</strong> — the job that installs dependencies is read-only and only a separate deploy job can publish, so a compromised install script cannot ship.</li>
       <li><strong>Python outreach pipeline with model-written copy</strong> — extracts public business listings, deduplicates against a tracker, drafts each email through the OpenAI API from the listing's own facts, sends it and logs every outcome.</li>
     </ul>

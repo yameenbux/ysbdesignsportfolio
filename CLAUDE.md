@@ -130,7 +130,7 @@ material to carry a screenshot-led layout.
 | Hair by Chrissy | Paying client | 4 |
 | MasjidOne | **Own product**, running at one masjid — not client work | 4 |
 | Tidemark | **Own product**, an iPhone app — built, **not on either store**; own site at tidemark.ysbdesigns.uk | 3 |
-| Bolton Vouched | **Own product**, a Bolton directory — built and deploying, **not launched** | 4 |
+| Bolton Vouched | **Own product**, a Bolton directory — **live** on boltonvouched.co.uk since late October, hosted on Render | 4 |
 | Booked In | **Own product**, a booking platform for solo beauty pros — **live** | 3 |
 | Domi | **Own product**, a home-visit healthcare diary — **working demo, no practice on it** | 3 |
 
@@ -370,7 +370,7 @@ a redirect, and `/tidemark.html` was added on 8 October.
 | `/hairbychrissy.html` | Case study — client | via work |
 | `/masjidone.html` | Case study — own product, running at one masjid | via work |
 | `/tidemark.html` | Case study — own product, an iPhone app, not released | via work |
-| `/boltonvouched.html` | Case study — own product, a Bolton directory, pre-launch | via work |
+| `/boltonvouched.html` | Case study — own product, a Bolton directory, live | via work |
 | `/about.html` | About — the candidate page: what I build, how I work, what I want | yes |
 | `/contact.html` | Contact | yes |
 | `/bookedin.html` | Case study — own product, a booking platform, live | via work |
@@ -2036,6 +2036,79 @@ file has flagged three times, and the answer is unchanged: the fix is another
 written-up **paying client**, not a sixth own product. Domi makes the portfolio
 stronger and the imbalance worse at the same time, and both halves of that are
 worth saying.
+
+**Phase 34 — every project re-checked, 25 December.** Asked to bring the whole
+site up to date, check every link, and then rewrite the README. Eleven public
+repositories were shallow-cloned and read; every external link was fetched;
+three test suites were run rather than counted. **Five corrections, four of
+them in the underclaiming direction** — the fifth consecutive sweep where the
+expensive error ran that way.
+
+- **Taiyabah: the website went live on `www.taiyabahmasjid.com` on
+  24 December**, crawlers allowed, screens on their own subdomain; the site
+  still said "staged, robots blocks crawlers" and linked
+  `taiyabahwebsite.ysbdesigns.uk`, which now 404s. **The iPhone app is on the
+  App Store** — Apple's lookup for `com.taiyabahmasjid.app` returns version
+  2.4.1 at `id6822250468`; the site still said "a signed build on TestFlight".
+  Both fixed; App Store and Google Play links added to the case study.
+- **Bolton Vouched launched** in late October on `www.boltonvouched.co.uk`,
+  **hosted on Render, not Railway** (Railway was cancelled on 1 November).
+  `status: 'Pre-launch'` removed; the Railway mark replaced with Render in
+  `projects.js`, both candidate pages' hosting rows, and the case copy. Its
+  launch list is still unticked on the draft-policy banner, ICO, taxi licence
+  checks and the twelve-month purge, and the case says so.
+  **Running `vitest` on a fresh clone here: 1,067 tests across 99 files, all
+  passing** — the site said 329. The SQL side is now forty-five pgTAP suites;
+  the full database run needs a local Supabase stack this machine cannot
+  start, so the engineering strip counts suites by `ls` and the case copy
+  gives the 16 October assertion figure with its date rather than reprinting
+  it as current.
+- **Booked In is thirty-three migrations, three edge functions and
+  thirty-eight test suites**, not twenty and nine. Its README's own caveat is
+  now on the page: subscription billing is built and tested end to end but
+  has not taken a payment against a live account.
+- **Domi: 157 tests across 18 files, 154 pass, 3 skipped**, measured by
+  running its own `npm test` (the first attempt ran `node --test` without the
+  repository's setup file and produced spurious failures — run the script the
+  repository ships). The demo now has a sample practice per home-visit sector;
+  a link to `domi.ysbdesigns.uk` was added.
+- **The engineering strip's "140 tracked migrations" is 181** — the Taiyabah
+  website's `db/` — counted the way the strip says.
+
+**Verified unchanged:** MasjidOne's madrasah side still has no register
+marked (0 rows in `madrasah_attendance` and `madrasah_registers`, counted
+directly rather than from `pg_stat`, whose estimates read 0 for every table
+including ones that hold rows); the one addition is that Taiyabah is now named
+on masjidone.co.uk with written permission, and the case says so. Tidemark's
+stack line matches `mobile/package.json` exactly (Expo 57, RN 0.86, React 19,
+TypeScript 6); it is on neither store and its site still says "Coming soon".
+Hair by Chrissy's repository has not moved since 18 September.
+
+**Dead links removed rather than left:** The Venetian Company's domain and
+LuxeScent's GitHub Pages address both 404. Both cases are retired and
+`noindex`, but a resolving page should not carry a dead "See it live".
+
+**Not changed, and why.** The contact email is still the hotmail address while
+every product repository now writes from `@ysbdesigns.uk`; "## Contact" says a
+published address does not move unasked, so it is flagged again rather than
+changed. AZ-104 still reads "booked, not yet sat" because nobody here can
+know whether it was. **And the branch was not merged to `main` in this
+phase**, because at the time of the sweep Bolton Vouched's database was
+paused (its category pages return 500) and the status this phase sets is
+Live; publishing a live badge over a 500 is the exact claim the copy rules
+bar. The merge is one fast-forward once the project is restored.
+
+**The README was rewritten from scratch.** The old one described the v1 site:
+a desk render with a monitor slot, `portfolio.css`, a portrait placeholder,
+Bux Travel and èllash as featured work, and a testimonial — none of which has
+existed since Phase 1. It now maps the Astro repository, the data files, the
+CV pipeline and the rules that are easiest to break.
+
+**Three measurement notes worth keeping.** `pg_stat_user_tables.n_live_tup`
+is an estimate and read 0 for tables holding hundreds of rows; count with
+`count(*)`. A shallow clone with `--depth 60` was enough to read every claim.
+And a `curl` of a GitHub repository page can 403 on user agent while
+`git ls-remote` succeeds — a 403 from GitHub is not a dead repository.
 
 ### Known, unfixed
 

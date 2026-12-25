@@ -110,20 +110,22 @@ const principles = [
 ];
 
 /**
- * Counted on 16 October, here. The two test figures by running the suites —
- * local stack up, every migration applied, then db-test.sh and vitest — not
- * by summing plan() lines. `how` is what reproduces each one.
+ * Re-counted 25 December, here. The unit figure by running vitest on a fresh
+ * clone of Bolton Vouched; the suite, migration and workflow figures by
+ * listing files. The database suite needs a local Supabase stack this
+ * machine cannot start, so it is counted as suites rather than quoted as an
+ * assertion total nobody re-ran. `how` is what reproduces each one.
  */
 const counts = [
-  { n: '564', label: 'database tests', how: 'npm run test:db' },
-  { n: '329', label: 'unit tests', how: 'npx vitest run' },
-  { n: '140', label: 'tracked migrations', how: 'ls db/[0-9]*.sql' },
+  { n: '1,067', label: 'unit tests', how: 'npx vitest run' },
+  { n: '45', label: 'SQL test suites', how: 'ls supabase/tests/*.test.sql' },
+  { n: '181', label: 'tracked migrations', how: 'ls db/[0-9]*.sql' },
   { n: '11', label: 'CI workflows', how: 'ls .github/workflows' },
 ];
 
 const layers = [
   { h: 'What you touch', marks: ['react', 'nextdotjs', 'typescript', 'tailwindcss', 'expo'] },
-  { h: 'What builds and ships it', marks: ['github', 'githubactions', 'cloudflareworkers', 'railway', 'render'] },
+  { h: 'What builds and ships it', marks: ['github', 'githubactions', 'cloudflareworkers', 'render'] },
   { h: 'Where the rules live', marks: ['postgresql', 'supabase', 'stripe'] },
 ];
 ---

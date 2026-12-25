@@ -309,3 +309,25 @@ Engineer", "levelling up on AWS, Terraform and Kubernetes" and "Python data
 pipeline". The CV says IT Infrastructure Engineer, Azure, and now names the
 pipeline. The README is in a repository this session cannot edit; the user
 has the replacement text.
+
+## 2026-12-25 — Taiyabah's iPhone app is on the App Store; the CV line moves off TestFlight
+
+**Claim changed.** "a React Native app on Google Play and a signed iOS build on
+TestFlight" → "a React Native app on Google Play and the App Store" (platform
+cut; the other cuts had already dropped the mobile-apps bullet for space).
+
+**Evidence.** Apple's public lookup for bundle `com.taiyabahmasjid.app`
+returns one result: *Taiyabah Masjid*, version 2.4.1,
+https://apps.apple.com/gb/app/taiyabah-masjid/id6822250468 (checked 25 Dec).
+The repository's README says the same; the store is the primary source.
+
+**Same sweep, for the record (site updated, CV unaffected):** Taiyabah's
+website live on www.taiyabahmasjid.com since 24 Dec; Bolton Vouched launched
+on Render, 1,067 unit tests measured by running vitest here; Booked In at 33
+migrations and 38 suites; Domi at 157 tests (154 pass, 3 skipped) measured by
+running its own test script; Taiyabah website at 181 tracked migrations.
+Nothing in those changes the CV's figures, which carry no counts of that kind.
+
+**Still unverified and still on the CV:** AZ-104 "booked, not yet sat". The
+user has not said whether it was sat. If it was passed it moves up; if it was
+postponed it comes off; either way it is the one line with an expiry date.
