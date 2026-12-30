@@ -41,6 +41,84 @@ the honesty gates.
 
 ## Log
 
+### 2026-12-30 — a scheduled cross-repo guard, and two claims not taken
+
+MasjidOne work scrutinised. **One item passes, two are deliberately held, and
+one source claim was found wrong by checking it.**
+
+**Passes question 2** — proves a capability the CV cannot currently evidence.
+The CV carries *"CI release gates refusing an unproven commit"*. This is a
+different thing: a check on **data** that runs whether or not anybody pushes.
+
+**The claim, in CV words:** *Cross-repository data-integrity checks that run on
+a schedule rather than only on push, with a human gate before anything ships.*
+
+**What it is.** One masjid's prayer timetable lives in three places — the app,
+the website, and the televisions in the prayer hall, which bake the year into
+their built HTML so a screen keeps working when the Wi-Fi does not. That is
+correct for signage and is not changing. The cost is that the copies can drift,
+and on 24 December 2026 they had: **eleven values across seven days**, with
+Fajr jamāʿah out by half an hour for **six days** before anyone noticed.
+
+**The schedule is the load-bearing part, and that is the engineering point.**
+`tests/source.test.mjs` fetches each year from the app repository and compares
+whole day records. `.github/workflows/checks.yml` runs it **daily at 06:43 UTC**
+as well as on push and pull request. The daily run is the whole point, and the
+workflow says so in its own comments: the change that causes the drift is made
+in the *other* repository, so **a push-only check would have stayed green
+through all six days**. The cron is deliberately off the hour, because
+scheduled jobs queue at `:00`.
+
+A second workflow, `sync-timetable.yml`, pulls the app's copy at 06:11 — before
+the guard — and **opens a pull request rather than pushing**. These files decide
+what a television in a prayer hall tells people about when to pray. A bot
+pushing to `main` would put a mistake made in another repository onto the wall
+at the next reload, with nobody awake.
+
+**Verifiable at:** `yameenbux/taiyabah-mosque-interactive-screens` —
+`tests/source.test.mjs`, `scripts/sync-timetable.mjs`,
+`.github/workflows/checks.yml` (cron `43 6 * * *`) and
+`.github/workflows/sync-timetable.yml`; commits `4cd5c20`, `08d3358` and
+`1314c76`, all 24 December 2026. Verified by reading the cloned repository on
+30 December 2026, not from memory of it.
+
+**A source claim found wrong by checking it — the sixth recorded time.**
+MasjidOne's `CLAUDE.md` names the guard as
+`.github/workflows/timetable-source.yml`. **There is no such file.** The guard
+lives in `checks.yml`, as one of two jobs, which is the better arrangement — but
+a stranger sent to the named file finds nothing, and this log would have
+inherited the error if the claim had been copied across instead of opened.
+*A README is a claim, not evidence*, again.
+
+**Also checked, and it changes nothing on the CV.** MasjidOne's own README
+asserted that parent access and Hifz/sabaq progress were still in development,
+while the foot of the same file said both were built. Queried against the live
+database rather than either document: **16 parent functions, 6 progress
+functions**, both tables present, and **zero screen tables** — so the one
+feature still carrying an "in development" tag is correctly tagged. The README
+is corrected (`bea9c4c` in `yameenbux/masjidone`). This supports the existing
+*"multi-tenant Postgres, access enforced in the database"* claim rather than
+adding to it, and it is logged because it is the fourth or fifth time a status
+claim in this family of repositories has been found rotting in one file after
+being corrected in another.
+
+**Held — a second paying client, which is a pending readiness signal.** An
+agreement is signed and a deposit invoiced for a second masjid. **Invoiced is
+not paid**, the same way built is not running, so the engineering practice
+subline stays at *"one with a paying customer"* until the money lands. When it
+does, this is the entry to come back to: it closes the signal `CLAUDE.md` has
+flagged three times, that a portfolio weighted to own products argues less well
+that other people hire him. **The client and the figures are deliberately not
+named here** — this repository is public, and a customer's commercial terms are
+theirs.
+
+**Held — the suite count.** The screens repository's own suite was measured at
+192 tests, 191 passing, in a prior session, after an `npm install` that a
+missing devDependency had made look like twelve real failures. Reproduce with
+`npm ci && npm i --no-save playwright && npm run build && npm test` in that
+repository. It is not carried here until it has been run again, because that is
+the standard this log sets for a number.
+
 ### 2026-10-19 — the facts strip, and what it paid for
 
 A design pass, not a claims pass. **Nothing new is claimed and nothing was
