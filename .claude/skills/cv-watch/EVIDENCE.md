@@ -119,6 +119,24 @@ missing devDependency had made look like twelve real failures. Reproduce with
 repository. It is not carried here until it has been run again, because that is
 the standard this log sets for a number.
 
+**Added later the same day, having tried.** The suite does not run to completion
+in a headless container: **three of the seven files finish, four hang on a
+browser that will not launch** there. What did run is worth having, because it
+includes the guard itself —
+
+| File | tests | pass | fail |
+|---|---|---|---|
+| `build.test.mjs` | 11 | 11 | 0 |
+| `logic.test.mjs` | 10 | 10 | 0 |
+| `source.test.mjs` — **the drift guard** | 2 | 2 | 0 |
+| `foyer`, `negative`, `screens`, `timetable` | — | — | timed out at 100s each, browser |
+
+So **the guard passes today**: the televisions, the app and the website agree on
+the timetable as of 30 December 2026, which is the thing it exists to assert.
+The 192/191 total still needs a machine that can run the browser tests, and
+remains uncarried until it has one. Reproduced with
+`TZ=Europe/London node --test tests/<file>.test.mjs` per file.
+
 ### 2026-10-19 — the facts strip, and what it paid for
 
 A design pass, not a claims pass. **Nothing new is claimed and nothing was
